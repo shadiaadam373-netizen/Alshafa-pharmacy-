@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة صيدلية الشفاء</title>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,sans-serif;background:#f8f6fc;margin:0;padding:16px;color:#1f1b2e}
+h1{color:#2c0f4b;text-align:center}.box{background:#fff;border:1px solid #e5dff0;border-radius:16px;padding:16px;margin:14px auto;max-width:800px}
+input{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+button{padding:10px 16px;border:none;border-radius:10px;font-weight:700;cursor:pointer;margin:4px}
+.add{background:#4b1d7a;color:#fff;width:100%}.sell{background:#16a34a;color:#fff}.edit{background:#e6b84c}.del{background:#dc2626;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;text-align:center}
+.stat{background:#2c0f4b;color:#fff;border-radius:14px;padding:16px}.stat b{font-size:24px;color:#e6b84c;display:block}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>💊 إدارة صيدلية الشفاء</h1>
+
+<div class="box stats">
+<div class="stat">ربح اليوم<b id="profit">0</b></div>
+<div class="stat">اتباع اليوم<b id="soldToday">0</b></div>
+<div class="stat">الفضل في المخزون<b id="left">0</b></div>
+</div>
+
+<div class="box">
+<h3>رفع / تعديل منتج</h3>
+<input id="name" placeholder="اسم المنتج">
+<input id="cost" type="number" placeholder="سعر الشراء">
+<input id="price" type="number" placeholder="سعر البيع">
+<input id="qty" type="number" placeholder="الكمية الموجودة">
+<button class="add" onclick="save()">حفظ المنتج</button>
+</div>
+
+<div class="box"><h3>المنتجات</h3><div id="list"></div></div>
+
+<script>
+let products=JSON.parse(localStorage.getItem("products")||"[]");
+let sales=JSON.parse(localStorage.getItem("sales")||"[]");
+let editIndex=-1;
+function store(){localStorage.setItem("products",JSON.stringify(products));localStorage.setItem("sales",JSON.stringify(sales));render()}
+function save(){
+let p={name:nameEl.value,cost:+costEl.value,price:+priceEl.value,qty:+qtyEl.value};
+if(!p.name)return alert("اكتبي اسم المنتج");
+if(editIndex>=0)products[editIndex]=p;else products.push(p);
+editIndex=-1;nameEl.value=costEl.value=priceEl.value=qtyEl.value="";store();
+}
+const nameEl=document.getElementById("name"),costEl=document.getElementById("cost"),priceEl=document.getElementById("price"),qtyEl=document.getElementById("qty");
+function sell(i){
+if(products[i].qty<=0)return alert("المنتج خلص");
+products[i].qty--;
+sales.push({name:products[i].name,profit:products[i].price-products[i].cost,date:new Date().toDateString()});
+store();
+}
+function edit(i){let p=products[i];nameEl.value=p.name;costEl.value=p.cost;priceEl.value=p.price;qtyEl.value=p.qty;editIndex=i;window.scrollTo(0,0)}
+function del(i){if(confirm("حذف المنتج؟")){products.splice(i,1);store()}}
+function render(){
+let today=new Date().toDateString();
+let todaySales=sales.filter(s=>s.date==today);
+document.getElementById("profit").textContent=todaySales.reduce((a,s)=>a+s.profit,0);
+document.getElementById("soldToday").textContent=todaySales.length;
+document.getElementById("left").textContent=products.reduce((a,p)=>a+p.qty,0);
+document.getElementById("list").innerHTML=products.map((p,i)=>`
+<div class="card"><b>${p.name}</b><br>
+شراء: ${p.cost} | بيع: ${p.price} | ربح الحبة: ${p.price-p.cost}<br>
+الفضل: <b>${p.qty}</b><br>
+<button class="sell" onclick="sell(${i})">اتباع واحد</button>
+<button class="edit" onclick="edit(${i})">تعديل</button>
+<button class="del" onclick="del(${i})">حذف</button></div>`).join("")||"لسه مفيش منتجات";
+}
+render();
+</script>
+</body>
+</html>
