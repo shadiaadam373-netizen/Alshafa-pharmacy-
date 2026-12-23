@@ -41,3 +41,129 @@ document.getElementById("list").innerHTML=products.map(p=>`
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيدلية الشفاء الإلكترونية | Programmer Shadia</title>
+<style>
+:root{--royal:#4b1d7a;--dark:#2c0f4b;--gold:#e6b84c;--teal:#0f766e;--bg:#f8f6fc;--border:#e5dff0;--muted:#5c5570}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Tahoma,sans-serif;background:var(--bg);color:#1f1b2e;line-height:1.7}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+header{background:linear-gradient(135deg,var(--dark),var(--royal));color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand h1{font-size:1.15rem;color:var(--gold)}.brand span{font-size:.78rem;color:#e9e0f5;display:block}
+.nav-links{display:flex;gap:16px;font-weight:700;flex-wrap:wrap}
+.hero{padding:36px 0}.hero-card{background:#fff;border:1px solid var(--border);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr}
+.hero-content{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.badge{align-self:flex-start;background:rgba(15,118,110,.12);color:var(--teal);padding:4px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+.hero-content h2{color:var(--dark);font-size:1.9rem}.hero-content p,.card p{color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:700;border:none;cursor:pointer;font-family:inherit}
+.btn-wa{background:#16a34a;color:#fff}.btn-gold{background:var(--gold);color:var(--dark)}.btn-royal{background:var(--royal);color:#fff;width:100%}
+.hero-media img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center top}
+section{padding:34px 0}.title{text-align:center;margin-bottom:22px}.title h3{font-size:1.5rem;color:var(--dark)}.title p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card,.box{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
+.card h4{color:var(--royal)}.tag{color:var(--teal);font-weight:700;font-size:.8rem}.price{font-size:22px;font-weight:800;color:var(--royal)}
+.trust{background:linear-gradient(135deg,var(--dark),var(--royal));color:#fff;border-radius:22px;padding:28px;border:2px solid var(--gold);display:grid;grid-template-columns:160px 1fr;gap:22px;align-items:center}
+.trust img{width:160px;height:160px;border-radius:20px;object-fit:cover;border:3px solid var(--gold)}.trust h3{color:var(--gold)}
+input,textarea{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-family:inherit;margin:5px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;text-align:center;margin-bottom:14px}
+.stat{background:var(--dark);color:#fff;border-radius:14px;padding:16px}.stat b{display:block;font-size:24px;color:var(--gold)}
+.item{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}.sold{border-right:5px solid #16a34a}.stock{border-right:5px solid var(--royal)}
+.sell{background:#16a34a;color:#fff}.edit{background:var(--gold)}.del{background:#dc2626;color:#fff}
+footer{background:var(--dark);color:#e9e0f5;text-align:center;padding:22px;border-top:2px solid var(--gold)}
+.float{position:fixed;left:16px;bottom:16px;background:#16a34a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:60}
+@media(max-width:820px){.hero-card,.trust{grid-template-columns:1fr;text-align:center}.badge{align-self:center}.actions{justify-content:center}.trust img{margin:auto}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<div class="brand"><img src="Screenshot_٢٠٢٦١٢٢٢_٢٣٥٠٤٤_ChatGPT.jpg" alt="Programmer Shadia">
+<div><h1>صيدلية الشفاء الإلكترونية</h1><span>تطوير وتصميم: Programmer Shadia</span></div></div>
+<nav class="nav-links"><a href="#products">المنتجات</a><a href="#services">الأقسام</a><a href="#trust">المصداقية</a><a href="#order">اطلب الآن</a><a href="#admin">الإدارة</a></nav>
+</div></header>
+
+<main class="container">
+<section class="hero"><div class="hero-card">
+<div class="hero-content"><span class="badge">استشارة صيدلانية موثوقة وخدمة سريعة</span>
+<h2>رعايتك الصحية تبدأ من صيدلية الشفاء الإلكترونية</h2>
+<p>اطلب الأدوية المصرحة، الفيتامينات، ومستلزمات العناية اليومية مع مراجعة الصيدلي لطلبك قبل التجهيز والتوصيل.</p>
+<div class="actions"><a class="btn btn-wa" href="https://wa.me/256768190430" target="_blank">تواصل عبر واتساب</a><a class="btn btn-gold" href="#order">إرسال طلب دواء</a></div></div>
+<div class="hero-media"><img src="image_94707db%20(1).jpg" alt="واجهة صيدلية الشفاء"></div>
+</div></section>
+
+<section id="products"><div class="title"><h3>المنتجات المتوفرة في المخزن</h3><p>المنتجات اللي ترفعيها من الإدارة تظهر هنا</p></div>
+<div id="productList" class="grid"></div></section>
+
+<section id="services"><div class="title"><h3>الأقسام الرئيسية</h3></div><div class="grid">
+<article class="card"><span class="tag">الوصفات الطبية</span><h4>الأدوية ومراجعة الوصفات</h4><p>مراجعة دقيقة للوصفة وتوضيح طريقة الاستخدام.</p><a class="btn btn-gold" href="https://wa.me/256768190430?text=أريد%20طلب%20أدوية" target="_blank">اطلب القسم</a></article>
+<article class="card"><span class="tag">الفيتامينات والمناعة</span><h4>المكملات والفيتامينات</h4><p>منتجات مختارة لدعم النشاط اليومي.</p><a class="btn btn-gold" href="https://wa.me/256768190430?text=أريد%20طلب%20فيتامينات" target="_blank">اطلب القسم</a></article>
+<article class="card"><span class="tag">العناية اليومية</span><h4>العناية بالبشرة والطفل</h4><p>مستلزمات العناية اليومية الآمنة.</p><a class="btn btn-gold" href="https://wa.me/256768190430?text=أريد%20طلب%20عناية" target="_blank">اطلب القسم</a></article>
+</div></section>
+
+<section id="trust"><div class="trust">
+<img src="Screenshot_٢٠٢٦١٢٢٢_٢٣٥٠٤٤_ChatGPT.jpg" alt="Programmer Shadia">
+<div><h3>المصداقية والجودة البرمجية — Programmer Shadia</h3>
+<p>• توثيق المطور: Programmer Shadia<br>• تواصل مباشر: +256768190430<br>• تأكيد السعر وتاريخ الصلاحية قبل الشحن<br>• خصوصية كاملة لطلبات المرضى</p></div>
+</div></section>
+
+<section id="order"><div class="title"><h3>نموذج الطلب السريع عبر واتساب</h3></div>
+<form class="box" id="waForm" style="max-width:720px;margin:auto">
+<input id="customerName" placeholder="الاسم الكامل" required>
+<input id="customerAddress" placeholder="المدينة أو الحي" required>
+<textarea id="orderDetails" rows="4" placeholder="تفاصيل الطلب" required></textarea>
+<button class="btn btn-wa" style="width:100%">إرسال الطلب إلى واتساب (+256768190430)</button>
+</form></section>
+
+<section id="admin"><div class="title"><h3>💊 إدارة صيدلية الشفاء</h3><p>رفع وتعديل المنتجات، البيع، المخزن، وربح اليوم</p></div>
+<div class="stats">
+<div class="stat">ربح اليوم<b id="profit">0</b></div>
+<div class="stat">اتباع اليوم<b id="soldToday">0</b></div>
+<div class="stat">الموجود في المخزن<b id="left">0</b></div>
+</div>
+<div class="box"><h4>رفع / تعديل منتج</h4>
+<input id="name" placeholder="اسم المنتج">
+<input id="cost" type="number" placeholder="سعر الشراء">
+<input id="price" type="number" placeholder="سعر البيع">
+<input id="qty" type="number" placeholder="الكمية الموجودة في المخزن">
+<button class="btn btn-royal" onclick="save()">حفظ المنتج</button></div>
+<div class="box" style="margin-top:14px"><h4>📦 المنتجات الموجودة في المخزن</h4><div id="stockList"></div></div>
+<div class="box" style="margin-top:14px"><h4>✅ المنتجات التي تم بيعها</h4><div id="soldList"></div></div>
+</section>
+</main>
+
+<footer>جميع الحقوق محفوظة © صيدلية الشفاء الإلكترونية | تطوير <strong>Programmer Shadia</strong></footer>
+<a class="float" href="https://wa.me/256768190430" target="_blank">واتساب: +256768190430</a>
+
+<script>
+let products=JSON.parse(localStorage.getItem("products")||"[]");
+let sales=JSON.parse(localStorage.getItem("sales")||"[]");
+let editIndex=-1;
+const nameEl=name,costEl=cost,priceEl=price,qtyEl=qty;
+function store(){localStorage.setItem("products",JSON.stringify(products));localStorage.setItem("sales",JSON.stringify(sales));render()}
+function save(){let p={name:nameEl.value,cost:+costEl.value,price:+priceEl.value,qty:+qtyEl.value};
+if(!p.name)return alert("اكتبي اسم المنتج");
+if(editIndex>=0)products[editIndex]=p;else products.push(p);
+editIndex=-1;nameEl.value=costEl.value=priceEl.value=qtyEl.value="";store()}
+function sell(i){if(products[i].qty<=0)return alert("المنتج خلص من المخزن");products[i].qty--;
+sales.unshift({name:products[i].name,price:products[i].price,profit:products[i].price-products[i].cost,date:new Date().toLocaleString("ar-EG"),day:new Date().toDateString()});store()}
+function edit(i){let p=products[i];nameEl.value=p.name;costEl.value=p.cost;priceEl.value=p.price;qtyEl.value=p.qty;editIndex=i;document.getElementById("admin").scrollIntoView()}
+function del(i){if(confirm("حذف المنتج؟")){products.splice(i,1);store()}}
+function render(){
+let today=new Date().toDateString(),ts=sales.filter(s=>s.day==today);
+profit.textContent=ts.reduce((a,s)=>a+s.profit,0);soldToday.textContent=ts.length;
+left.textContent=products.reduce((a,p)=>a+p.qty,0);
+productList.innerHTML=products.filter(p=>p.qty>0).map(p=>`<article class="card"><h4>${p.name}</h4><div class="price">${p.price}</div><p>المتوفر: ${p.qty}</p><a class="btn btn-wa" target="_blank" href="https://wa.me/256768190430?text=${encodeURIComponent('أريد طلب: '+p.name)}">اطلب عبر واتساب</a></article>`).join("")||'<p>لا توجد منتجات متوفرة حاليا</p>';
+stockList.innerHTML=products.map((p,i)=>`<div class="item stock"><b>${p.name}</b><br>الموجود: <b>${p.qty}</b> | البيع: ${p.price} | الربح: ${p.price-p.cost}<br><button class="btn sell" onclick="sell(${i})">تم بيع واحد</button> <button class="btn edit" onclick="edit(${i})">تعديل</button> <button class="btn del" onclick="del(${i})">حذف</button></div>`).join("")||'<p>المخزن فاضي</p>';
+soldList.innerHTML=sales.map(s=>`<div class="item sold"><b>${s.name}</b><br>اتباع بسعر: ${s.price} | الربح: ${s.profit}<br><small>${s.date}</small></div>`).join("")||'<p>لسه مفيش حاجة اتباعت</p>';
+}
+render();
+waForm.addEventListener("submit",e=>{e.preventDefault();
+let t="طلب جديد من صيدلية الشفاء\nالاسم: "+customerName.value+"\nالموقع: "+customerAddress.value+"\nالتفاصيل: "+orderDetails.value;
+window.open("https://wa.me/256768190430?text="+encodeURIComponent(t),"_blank")});
+</script>
+</body>
+</html>
